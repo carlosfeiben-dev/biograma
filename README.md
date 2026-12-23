@@ -1,3 +1,3 @@
-# Raíz360 · acceso
+# Biograma · acceso
 
-Página de acceso para clientes de Raíz360. No contiene datos.
+Página de acceso para clientes de Biograma. No contiene datos.
