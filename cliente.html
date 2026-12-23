@@ -119,7 +119,7 @@ function pAlta(I){
  $('ya').onclick=pEntrar;
  form('fa',async function(){var a=$('c1').value,co=$('co').value.trim();if(a!==$('c2').value)throw new Error('Las dos contraseñas no coinciden.');
   var sal=cfAzar(16),x=await cfCifrar(await cfClave(a,sal,CFIT),I.k,'raiz360|sobre');
-  await nbPedir('/functions/v1/alta-cliente',{huella:await nbHuella(I.cod),correo:co,clave:a,sobre:JSON.stringify({it:CFIT,sal:cfTxt(sal),iv:x.iv,datos:x.datos})});
+  await nbPedir('/functions/v1/alta-cliente',{huella:await nbHuella(I.cod),correo:co,clave:a,sobre:JSON.stringify({it:CFIT,sal:cfTxt(sal),iv:x.iv,datos:x.datos})}).catch(function(e){throw e.estado===410?new Error('Esta invitación ya se ha usado o se ha retirado. Si ya creaste tu acceso, pulsa «Ya tengo acceso».'):e});
   history.replaceState(null,'',location.pathname);await entrar(co,a)})}
 
 /* ---- entrar: correo y contraseña, y código del móvil ---- */
