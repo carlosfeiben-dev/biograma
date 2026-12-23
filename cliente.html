@@ -162,7 +162,7 @@ async function cfAbrir(k,c,marca){return JSON.parse(new TextDecoder().decode(awa
 /* ---- conexión con Supabase: la comparten nube.js y cliente.js ---- */
 NB.url='https://phskzhchmonyxrxjjfxn.supabase.co';
 NB.clave='sb_publishable_tEwDERjAfZ0Oao5P2F-rtg_XI1kPc1H'; // pública a propósito; nunca pongas aquí la secreta
-NB.web='https://carlosfeiben-dev.github.io/raiz360-web/'; // dirección de internet
+NB.web=location.hostname==='carlosfeiben-dev.github.io'?location.origin+location.pathname.replace(/[^/]*$/,''):'https://carlosfeiben-dev.github.io/raiz360-web/'; // dirección de internet: la que esté abierta, así vale aunque cambie el nombre del repositorio
 async function nbPedir(ruta,datos,o){o=o||{};var h={apikey:NB.clave};if(o.token)h.Authorization='Bearer '+o.token;if(datos)h['Content-Type']='application/json';if(o.prefer)h.Prefer=o.prefer;
  var r;try{r=await fetch(NB.url+ruta,{method:o.metodo||(datos?'POST':'GET'),headers:h,body:datos?JSON.stringify(datos):undefined})}catch(e){throw new Error('No hay conexión con la base de datos.')}
  var c=await r.json().catch(function(){return null});if(r.ok)return c;
